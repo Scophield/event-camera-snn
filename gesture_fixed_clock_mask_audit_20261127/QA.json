@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "paired_synthetic_cases": 512,
+  "boundary_tests": 3,
+  "fixed_bin_for_90ms": 90,
+  "adaptive_example_original_lead_loss_trail_loss": [
+    90,
+    75,
+    112
+  ],
+  "causal_guard": "Build frontier and eligible cutoff identities from the specified task observation protocol. Never fabricate arrivals or readiness in silence.",
+  "not_run": [
+    "real stream or annotations",
+    "model",
+    "paced timing",
+    "accuracy",
+    "leaderboard submission"
+  ]
+}

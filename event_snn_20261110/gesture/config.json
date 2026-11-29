@@ -1,0 +1,19 @@
+{
+  "dataset": "DVS128Gesture original AEDAT3",
+  "input_features": 2048,
+  "classes": 11,
+  "source_bins": 20,
+  "hidden": 128,
+  "beta": 0.8,
+  "threshold": 1.0,
+  "input_scale": 0.01009624081363268,
+  "training_total_events": 373449127,
+  "training_shape": [
+    1020,
+    20,
+    2048
+  ],
+  "scale_rule": "match mean scaled train-bin pixel count to the frozen N-MNIST training mean; no validation or test counts used",
+  "time_unit": "fraction of full annotated segment; segment durations vary, so beta is not a fixed physical time constant across recordings",
+  "wrapper_sha256": "595fd0d8c48afaa6459c26dd2ffbb3e1e4f8af8798a876670ec59656cb12c038"
+}

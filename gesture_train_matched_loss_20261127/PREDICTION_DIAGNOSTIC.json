@@ -1,0 +1,23 @@
+{
+  "window_count": 12,
+  "recording_count": 1,
+  "replay_bitwise_equal": true,
+  "labels_read": false,
+  "model": {
+    "SNN": {
+      "argmax_change_from_no_loss_scattered": 0,
+      "argmax_change_from_no_loss_gap": 0,
+      "different_argmax_scattered_vs_gap": 0,
+      "median_logit_abs_change_scattered": 0.09320814907550812,
+      "median_logit_abs_change_gap": 0.17457494139671326
+    },
+    "ReLU": {
+      "argmax_change_from_no_loss_scattered": 0,
+      "argmax_change_from_no_loss_gap": 0,
+      "different_argmax_scattered_vs_gap": 0,
+      "median_logit_abs_change_scattered": 0.6601870059967041,
+      "median_logit_abs_change_gap": 0.529140055179596
+    }
+  },
+  "limitation": "frozen, one recording with overlapping TRAIN windows; argmax changes only, no accuracy, no latency"
+}

@@ -1,8 +1,14 @@
 # Event-camera SNN experiments
 
+[简体中文](README.zh-CN.md)
+
 - `event_snn_20261110/`: N-MNIST and DVS128 Gesture experimental code, protocols, aggregate tables, and figures.
 - `gesture_train_matched_loss_20261127/`: fixed-clock equal-count loss comparison (one training recording; 12 overlapping windows), input counts, model diagnostics, and figures.
 - `gesture_fixed_clock_mask_audit_20261127/`: synthetic invariance checks only.
+
+## Run or reproduce
+
+See the [running guide](RUNNING.md) for a dataset-free quick check, saved results and baseline training commands.
 
 ## Interpretation
 The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in this small pilot. No measured end-to-end latency, missed deadlines, or camera-shake experiment is included.

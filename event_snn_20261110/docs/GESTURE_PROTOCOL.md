@@ -1,0 +1,25 @@
+# DVS128 Gesture: original-data preparation protocol
+
+## Source and provenance
+
+The original DVS128 Gesture dataset was introduced by Amir et al., “A Low Power, Fully Event-Based Gesture Recognition System,” CVPR 2017, pp. 7243–7252, https://openaccess.thecvf.com/content_cvpr_2017/papers/Amir_A_Low_Power_CVPR_2017_paper.pdf. IBM describes 11 categories, 29 participants and three illumination conditions: https://research.ibm.com/publications/a-low-power-fully-event-based-gesture-recognition-system.
+
+The original `DvsGesture.tar.gz` (2,938,955,106 bytes) is distributed by IBM at https://ibm.ent.box.com/s/3hiq58ww1pbbjrinh367ykfdf60xsfm8/folder/50167556794. The snnTorch loader documents an alternative public mirror at https://www.dropbox.com/s/cct5kyilhtsliup/DvsGesture.tar.gz?dl=1 (https://snntorch.readthedocs.io/en/latest/_modules/snntorch/spikevision/spikedata/dvs_gesture.html). The downloaded archive's MD5 is `8a5c71fb11e24e5ca5b11866ca6c00a1`, matching SpikingJelly's published checksum (https://github.com/fangwei123456/spikingjelly/blob/master/spikingjelly/datasets/dvs128_gesture.py). The archive's own `LICENSE.txt` releases the dataset under Creative Commons Attribution 4.0 and requests attribution to IBM Research (http://research.ibm.com/dvsgesture). Retain attribution to IBM Research and the original publication.
+
+This source is **not** the Tonic/Figshare preprocessed dataset: the latter was already segmented and has millisecond timestamp precision (https://github.com/neuromorphs/tonic/blob/develop/tonic/datasets/dvsgesture.py). It cannot recover the original annotation boundaries from event timestamps alone.
+
+## Splits, labels, and framing
+
+Official train trials use subjects 01–23 and official test trials subjects 24–29. To keep test untouched and avoid subject leakage, this pilot reserves subjects 21–23 from official training for validation and trains on 01–20. The complete official test split remains for final evaluation. Label CSV values 1–11 become 0–10: hand clapping; right hand wave; left hand wave; right arm clockwise; right arm counter-clockwise; left arm clockwise; left arm counter-clockwise; arm roll; air drums; air guitar; other gestures. Class 11 is included.
+
+For each label row, retain all valid polarity events with timestamps in the half-open annotated interval `[start_us, end_us)`. Some annotation intervals overlap; each interval is processed independently, so shared events can appear in both labeled samples. Retain the original interval and its duration as metadata. Map 128×128 coordinates to 32×32 by integer division by four; preserve polarity in two channels. Integrate counts across 20 equal fractions of the annotated duration for training and 80 equal fractions for validation and test. Thus each frame has 2,048 features. Sum groups of four consecutive evaluation bins to recover the same 20-bin resolution when needed for fair comparison. These are relative-time bins; their physical duration varies across samples, and the stored duration must be used when interpreting physical latency.
+
+The original archive's `errata.txt` notes that subject 01 natural performed gestures 5 and 4 in reversed order, correctly reflected in the CSV, and that subject 08 LED was edited to remove an irrelevant interval with subsequent timestamps adjusted. The parser uses the CSV labels and does not infer class from trial order.
+
+Counts are accumulated in unsigned 64-bit integers, checked for unsigned 32-bit overflow and saved as unsigned 32-bit data. Each sample must conserve its included event count exactly. The output manifest records sample paths, labels, subject identities, intervals, event counts, class counts, and detected annotation overlaps. No event clipping at 320 ms, test-derived threshold tuning, or trial-level random split is permitted.
+
+## Verification results
+
+Preparation completed from the checksum-matched original archive. `data/dvsgesture/processed/READY.json` was written only after the arrays were packed and read back, labels and event sums matched their sample files, all eleven classes were present, subjects were disjoint, and the expected original totals of 1,176 training-plus-validation and 288 test samples were confirmed. The final split contains 1,020 train, 156 validation and 288 test intervals. One pair of intervals overlaps; events shared by those annotations are counted in each corresponding sample.
+
+The training, validation and test event counts are respectively 373,449,127, 52,544,420 and 118,206,899, all conserved in framing. The train-only mean count per 20-bin input cell is 8.9386375756; calculate any input normalization using training data alone. The 11 classes are imbalanced: zero-based class 7 (arm roll) has twice as many examples as other classes. Report per-class or balanced accuracy alongside overall accuracy. Six test-subject identities are available in `test_subjects.npy` and in `split_manifest.json`; sample rows are aligned through each record's split and index. `READY.json` is a preparation status flag, not an experimental result.
