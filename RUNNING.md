@@ -18,7 +18,24 @@ Expected / 预期：`"status": "pass"`，512 个合成配对用例及 3 个边�
 - DVS128 Gesture：[figures / 图](event_snn_20261110/gesture/figures/)、[summary CSV / 汇总表](event_snn_20261110/gesture/results/aggregate/summary_cells.csv)。
 - Fixed-clock loss pilot / 断流对照：[event-count figure / 事件计数图](gesture_train_matched_loss_20261127/matched_input_qa.pdf)、[model-output figure / 模型输出图](gesture_train_matched_loss_20261127/paired_logit_diagnostic.pdf)。You can redraw the model-output figure with the included logits; install NumPy and ReportLab, then run `python -B gesture_train_matched_loss_20261127/render_prediction_qa.py` from the root. It replaces that PDF in your working copy. This redraws saved outputs, not the original inference.
 
-## 3. Baseline training and evaluation / 重跑基础模型
+## 3. Student first run: one DVS128 Gesture model / 学生第一轮：只复现一个模型
+
+Prepare and pack the official DVS128 Gesture data and check CUDA as described below. Then, from `event_snn_20261110/`, run only the SNN with seed 11. The two `thin` steps are required by this version of the evaluator, which runs all three retention levels even though the first comparison only uses the clean result. They do not change the clean data or retrain the model.
+
+先按下节准备官方 DVS128 Gesture 数据并确认 CUDA 可用，然后进入 `event_snn_20261110/` 执行以下命令。只训练 seed 11 的 SNN，不需要运行整套 `run_gesture.py`。当前评估脚本固定遍历三个保留率，因此需要先生成两份丢事件测试输入；它们不会更改干净数据，也不会重新训练模型。
+
+```sh
+python gesture_experiment.py train --model snn --run snn_seed11 --seed 11 --epochs 200 --device cuda --threads 1 --batch 64
+python gesture_experiment.py thin --split test --retention 0.5
+python gesture_experiment.py thin --split test --retention 0.25
+python gesture_experiment.py evaluate --model snn --run snn_seed11 --seed 11 --split test --device cuda --threads 1 --batch 64
+```
+
+Compare the clean entry (`retention=1.0`, `bins=20`, `mode=fixed`) in `gesture/results/snn_seed11/evaluation/metrics.json` with the [archived fixed20 row](https://github.com/Scophield/event-camera-snn/blob/bb50a3dfb0db8a22d4f0a5d35e378b213960f9ac/event_snn_20261110/gesture/results/aggregate/raw_cells.csv#L38): **205/288 correct (71.18%), balanced accuracy 70.45%, selected epoch 5**. The 200 epochs are the training budget; epoch 5 was selected by validation in the original run. This is a historical reference, not a guaranteed exact match on every machine.
+
+第一次只对照上面这一行。记录正确数、准确率、平衡准确率、选中的 epoch，以及环境和命令；不要用三种随机种子的平均值来验收，也不要根据测试结果回调参数。
+
+## 4. Baseline training and evaluation / 重跑基础模型
 
 Use an isolated Python 3.9 environment. From the repository root, run `python -m pip install -r event_snn_20261110/requirements-observed.txt`. The batch training wrappers require a CUDA-enabled PyTorch 1.12.0 build and a compatible NVIDIA driver; confirm `torch.cuda.is_available()` before using them. The smoke test below uses synthetic inputs and needs NumPy and PyTorch, but no dataset or GPU.
 
