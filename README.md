@@ -16,6 +16,8 @@ The [labeled fixed-clock replay](gesture_train_matched_loss_20261127/LABELED_VAL
 
 [Gap timing and duration sensitivity](gesture_train_matched_loss_20261127/PHASE_DURATION_VALIDATION.md) reports six matched-count comparisons on that same validation set; it is not a new cohort.
 
+The [equal-count early-versus-late control](gesture_train_matched_loss_20261127/PHASE_LOCAL_EQUAL_COUNT.md) holds the number of removed events fixed across two candidate windows in each clip.
+
 ## Interpretation
 The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in the original unlabeled pilot. No measured end-to-end latency, missed deadlines, or camera-shake experiment is included.
 
