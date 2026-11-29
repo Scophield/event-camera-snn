@@ -10,8 +10,12 @@
 
 See the [running guide](RUNNING.md) for a dataset-free quick check, saved results and baseline training commands.
 
+## New: labeled validation
+
+The [labeled fixed-clock replay](gesture_train_matched_loss_20261127/LABELED_VALIDATION.md) compares clean, contiguous loss and equal-count scattered loss on 155 known-onset gesture clips from three validation participants. It does not replace the earlier unlabeled pilot or use the final test split.
+
 ## Interpretation
-The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in this small pilot. No measured end-to-end latency, missed deadlines, or camera-shake experiment is included.
+The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in the original unlabeled pilot. No measured end-to-end latency, missed deadlines, or camera-shake experiment is included.
 
 ## Reuse and what is not included
 This is a curated snapshot, not a standalone reproduction of every run. The raw recording, pretrained weights, training ledgers, derived input tensors, local environment details, and unpublished manuscript are not included. Use the original dataset providers and license conditions; provision the pinned dependencies described by the original scripts separately. Do not copy new outputs verbatim from research drives. Add only reviewed scripts, aggregate results, figures, and non-sensitive configurations; identify the experimental unit, split, assumptions, and reproduction limitations in each progress snapshot.
