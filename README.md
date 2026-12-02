@@ -20,6 +20,8 @@ The [equal-count early-versus-late control](gesture_train_matched_loss_20261127/
 
 [Crossed replay with matched event counts](gesture_train_matched_loss_20261127/PHASE_CROSSED_REPLAY.md) compares which 250 ms event block is kept and where it is placed, using the same validation clips and frozen models.
 
+[External N-Caltech101: retention and readout](event_snn_20261110/external_ncaltech101/README.md) reports a separate held-out static-image event-camera check, with pooled results only.
+
 ## Interpretation
 The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in the original unlabeled pilot. No measured end-to-end latency, missed deadlines, or camera-shake experiment is included.
 
