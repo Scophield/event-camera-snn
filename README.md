@@ -22,8 +22,10 @@ The [equal-count early-versus-late control](gesture_train_matched_loss_20261127/
 
 [External N-Caltech101: retention and readout](event_snn_20261110/external_ncaltech101/README.md) reports a separate held-out static-image event-camera check, with pooled results only.
 
+[Native timestamp-paced CPU replay](event_snn_20261110/paced_replay/README.md) measures software timing through independent result receipt on one training recording, separately from the loss benchmarks.
+
 ## Interpretation
-The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in the original unlabeled pilot. No measured end-to-end latency, missed deadlines, or camera-shake experiment is included.
+The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in the original unlabeled pilot. The paced replay adds a software timing pilot, not live sensor-to-decision latency, an application deadline test, or a camera-shake experiment.
 
 ## Reuse and what is not included
 This is a curated snapshot, not a standalone reproduction of every run. The raw recording, pretrained weights, training ledgers, derived input tensors, local environment details, and unpublished manuscript are not included. Use the original dataset providers and license conditions; provision the pinned dependencies described by the original scripts separately. Do not copy new outputs verbatim from research drives. Add only reviewed scripts, aggregate results, figures, and non-sensitive configurations; identify the experimental unit, split, assumptions, and reproduction limitations in each progress snapshot.
