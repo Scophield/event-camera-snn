@@ -24,6 +24,8 @@ The [equal-count early-versus-late control](gesture_train_matched_loss_20261127/
 
 [Native timestamp-paced CPU replay](event_snn_20261110/paced_replay/README.md) measures software timing through independent result receipt on one training recording, separately from the loss benchmarks.
 
+[Controlled ingress pause](event_snn_20261110/paced_replay/CONTROLLED_STALL.md) compares two timings of the same pause and shows which output misses the screening budget.
+
 ## Interpretation
 The offline baseline and pilot are not a real-time hardware benchmark. Identical retained counts produced different temporal structure, but neither frozen model changed its predicted class in the original unlabeled pilot. The paced replay adds a software timing pilot, not live sensor-to-decision latency, an application deadline test, or a camera-shake experiment.
 
