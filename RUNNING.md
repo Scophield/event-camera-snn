@@ -12,6 +12,16 @@ python -B gesture_fixed_clock_mask_audit_20261127/mask_clock_selftest.py
 
 Expected / 预期：`"status": "pass"`，512 个合成配对用例及 3 个边界用例通过。这不是手势分类准确率。
 
+## Receiver-budget aggregate check / 时间预算汇总结果自检
+
+View the [2026-12-28 protocol and findings](event_snn_20261110/receiver_budget_20261228/README.md). No data or weights needed for the arithmetic check; it does not repeat the measurements.
+
+查看最新协议、科学发现及汇总表，并执行以下仅依赖 Python 标准库的自检（不是重做实验）：
+
+```sh
+python -B event_snn_20261110/receiver_budget_20261228/verify_aggregates.py
+```
+
 ## 2. View existing results / 查看已有结果
 
 - N-MNIST：[figures / 图](event_snn_20261110/figures/)、[summary CSV / 汇总表](event_snn_20261110/results/aggregate/summary_cells.csv)。
