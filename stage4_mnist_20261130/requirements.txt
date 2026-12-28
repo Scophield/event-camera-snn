@@ -1,0 +1,7 @@
+# 本次网格搜索实际使用的环境（Python 3.14.6, Windows）
+# 注意：torch / torchvision 是 CUDA 12.8 轮子（+cu128），装的时候要用对应 index，
+# 例如：pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.5.2
+matplotlib==3.11.2
